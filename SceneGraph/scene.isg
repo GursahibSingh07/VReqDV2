@@ -1,0 +1,98 @@
+{
+    "scenename": "Bowlling Alley",
+    "sid": 45189,
+    "slabel": "This is a interactive game",
+    "playarea": {
+        "pid": "p1",
+        "length": 50,
+        "breadth": 50,
+        "height": 50,
+        "comment": "Values in feets",
+        "scenecenter": {
+            "x": 0,
+            "y": 5,
+            "z": 0
+        }
+    },
+    "camera": {
+        "IsSceneObject": true,
+        "trackingorigin": "floor"
+    },
+    "initialcamerapos": {
+        "x": 0,
+        "y": 5,
+        "z": 0
+    },
+    "viewport": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+    },
+    "clippingplane": {
+        "near_cp": 0.01,
+        "far_cp": 1000
+    },
+    "horizon": true,
+    "dof": 6,
+    "skybox": "yes",
+    "controllers": {
+        "type": "hand",
+        "raycast": true,
+        "raydistance": 10,
+        "raythinkness": 1,
+        "raycolor": "red",
+        "raytype": "curve"
+    },
+    "gravity": {
+        "value": 10
+    },
+    "interaction": true,
+    "nestedscene": {
+        "value": false,
+        "scenecount": null,
+        "sid_order": null
+    },
+    "audio": true,
+    "timeline": true,
+    "Opttxt1": null,
+    "context_mock": "_blank",
+    "usertype": [
+        {
+            "type": "single",
+            "uplayarea": {
+                "length": 20,
+                "breadth": 20,
+                "height": 50
+            },
+            "initialupos": {
+                "x": -10,
+                "y": 0,
+                "z": 0
+            },
+            "uplayareacenter": {
+                "x": -10,
+                "y": 10,
+                "z": 0
+            }
+        },
+        {
+            "single": "multi",
+            "uplayarea": {
+                "length": 25,
+                "breadth": 25,
+                "height": 50
+            },
+            "initialupos": {
+                "x": -10,
+                "y": 0,
+                "z": 0
+            },
+            "uplayareacenter": {
+                "x": -10,
+                "y": 10,
+                "z": 0
+            }
+        }
+    ]
+}

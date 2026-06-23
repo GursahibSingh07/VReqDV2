@@ -11,6 +11,7 @@ from sceneNode import SceneNode
 from VisualData.SceneData import SceneData
 from VisualData.CameraData import CameraData
 from VisualData.EnvironmentData import EnvData
+from VisualData.ControllerData import ControllerData
 
 class SceneGraphBuilder:
 
@@ -22,7 +23,7 @@ class SceneGraphBuilder:
 
         destination = destination_dir / scene_file.name
 
-        shutil.copyfile(scene_file, destination)
+        #shutil.copyfile(scene_file, destination)
 
     @staticmethod
     def graph_builder(scene_file: Path) -> SceneNode:
@@ -32,37 +33,58 @@ class SceneGraphBuilder:
 
         root = SceneNode("Root / Scene")
 
-        root.add_child(SceneNode("Scene"))
+        # Scene metadata
+        root.add_child(
+            SceneNode(
+                "Scene",
+                {
+                    "scenename": data.get("scenename"),
+                    "sid": data.get("sid"),
+                    "slabel": data.get("slabel")
+                }
+            )
+        )
 
-        if "_playarea" in data:
+        # Environment / Play Area
+        if "playarea" in data:
             root.add_child(
                 SceneNode(
                     "Environment",
-                    data["_playarea"]
+                    data["playarea"]
                 )
             )
 
-        if "_camera" in data:
+        # Camera
+        if "camera" in data:
+            camera_data = data["camera"]
+
+            if "initialcamerapos" in data:
+                camera_data["initialcamerapos"] = data["initialcamerapos"]
+
             root.add_child(
                 SceneNode(
                     "Camera",
-                    data["_camera"]
+                    camera_data
                 )
             )
 
-        if "_audio" in data:
+        # Audio
+        if "audio" in data:
             root.add_child(
                 SceneNode(
                     "Audio",
-                    data["_audio"]
+                    {
+                        "enabled": data["audio"]
+                    }
                 )
             )
 
-        if "_controllers" in data:
+        # Controllers
+        if "controllers" in data:
             root.add_child(
                 SceneNode(
                     "Controllers",
-                    data["_controllers"]
+                    data["controllers"]
                 )
             )
 
@@ -79,7 +101,7 @@ def print_tree(node: SceneNode, indent=0):
 
 def main():
 
-    path = Path("TemplateFiles/SampleSpec/BowllingAlley")
+    path = Path("SceneGraph")
 
     for p in path.iterdir():
 
@@ -88,13 +110,14 @@ def main():
 
         match p.name:
 
-            case "scene.json":
+            case "scene.isg":
 
                 SceneGraphBuilder.json_builder(p)
                 root = SceneGraphBuilder.graph_builder(p)
                 root = SceneData.main(p, root)
                 root = CameraData.main(p,root)
                 root = EnvData.main(p,root)
+                root = ControllerData.main(p,root)
 
                 print_tree(root,0)
 

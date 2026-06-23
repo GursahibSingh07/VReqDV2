@@ -19,7 +19,7 @@ class EnvData:
 
             match key:
 
-                case "_playarea":
+                case "playarea":
                     Env.add_child(
                         SceneNode(
                             "PlayerArea",
@@ -27,7 +27,7 @@ class EnvData:
                         )
                     )
 
-                case "_clippingplane":
+                case "clippingplane":
                     Env.add_child(
                         SceneNode(
                             "ClippingPlane",
@@ -35,7 +35,7 @@ class EnvData:
                         )
                     )
 
-                case "_horizon":
+                case "horizon":
                     Env.add_child(
                         SceneNode(
                             "Horizon",
@@ -43,7 +43,7 @@ class EnvData:
                         )
                     )
                 
-                case "_dof":
+                case "dof":
                     Env.add_child(
                         SceneNode(
                             "DepthOfField",
@@ -51,14 +51,14 @@ class EnvData:
                         )
                     )
 
-                case "_skybox":
+                case "skybox":
                     Env.add_child(
                         SceneNode(
                             "SkyBox",
                             value
                         )
                     )
-                case "_gravity":
+                case "gravity":
                     Env.add_child(
                         SceneNode(
                             "Gravity",

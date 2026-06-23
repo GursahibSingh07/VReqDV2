@@ -19,7 +19,7 @@ class CameraData:
 
             match key:
 
-                case "_camera":
+                case "camera":
                     camera.add_child(
                         SceneNode(
                             "CameraProperties",
@@ -27,7 +27,7 @@ class CameraData:
                         )
                     )
 
-                case "_initialcamerapos":
+                case "initialcamerapos":
                     camera.add_child(
                         SceneNode(
                             "InitialCameraPosition",
@@ -35,7 +35,7 @@ class CameraData:
                         )
                     )
 
-                case "_viewport":
+                case "viewport":
                     camera.add_child(
                         SceneNode(
                             "ViewPort",

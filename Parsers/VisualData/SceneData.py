@@ -19,7 +19,7 @@ class SceneData:
 
             match key:
 
-                case "_scenename":
+                case "scenename":
                     scene.add_child(
                         SceneNode(
                             "SceneName",
@@ -27,7 +27,7 @@ class SceneData:
                         )
                     )
 
-                case "_sid":
+                case "sid":
                     scene.add_child(
                         SceneNode(
                             "SceneID",
@@ -35,7 +35,7 @@ class SceneData:
                         )
                     )
 
-                case "_slabel":
+                case "slabel":
                     scene.add_child(
                         SceneNode(
                             "SceneLabel",
